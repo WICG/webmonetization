@@ -833,6 +833,26 @@
       </p>
       <dl>
         <dt>
+          [=powerful feature/extra permission data type=]
+        </dt>
+        <dd>
+          A <dfn>rate</dfn>, which is either null or a positive number
+          representing the maximum amount to pay per hour in the [=wallet
+          address=]'s asset currency and asset scale. Null means the user agent
+          uses its default rate.
+          <pre class="idl">
+            dictionary MonetizationPermissionStorage {
+              float rate = null;
+            };
+          </pre>
+        </dd>
+        <dt>
+          [=powerful feature/extra permission data constraints=]
+        </dt>
+        <dd>
+          If not null, the [=rate=] MUST be greater than zero.
+        </dd>
+        <dt>
           [=permission/lifetime|Permission lifetime=]
         </dt>
         <dd>
@@ -856,12 +876,43 @@
             </p>
           </aside>
         </dd>
+        <dt>
+          [=powerful feature/permission revocation algorithm=]
+        </dt>
+        <dd>
+          To revoke the "monetization" permission, the UA must:
+          <ol>
+            <li>Stop all [=payment sessions=] established by a [=Document=]
+            matching the relevant [=Document/origin=].
+            </li>
+            <li>Set the "monetization"'s [=powerful feature/extra permission
+            data type=] to null.
+            </li>
+          </ol>
+        </dd>
       </dl>
       <p>
         At implementation-defined times, the user agent MAY [=request
         permission to use=] "monetization". The user agent SHOULD NOT [=request
         permission to use=] "monetization" while no wallet is connected, so
         that the [=permission state=] remains {{PermissionState/"prompt"}}.
+        When disconnecting a wallet, the "monetization"'s [=powerful
+        feature/extra permission data type=] must be cleared.
+      </p>
+      <p>
+        The user agent may let the user choose a [=rate=] for an origin, for
+        example in the permission prompt or in site settings. When
+        [=initiate a payment|initiating payments=] for a [=payment session=],
+        the user agent uses the [=rate=] that is "monetization"'s [=powerful
+        feature/extra permission data=] for the [=payment session/link=]'s
+        [=relevant settings object=].
+      </p>
+      <p class="note">
+        Choosing a rate indicates that the user intends it to be
+        "monetization"'s [=powerful feature/extra permission data=] for that
+        origin. The rate is never exposed to script: the [=powerful
+        feature/permission query algorithm=] only sets
+        {{PermissionStatus/state}}.
       </p>
       <p>
         To <dfn>check for granted permission</dfn> given a [=payment session=]
