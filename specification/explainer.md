@@ -18,12 +18,12 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [Introduction](#introduction)
-- [User-facing problem](#user-facing-problem)
-  - [A user's story](#a-users-story)
-  - [Goals](#goals)
+- [Goals](#goals)
   - [Non-goals](#non-goals)
 - [User research](#user-research)
-- [Proposed approach](#proposed-approach)
+  - [User-facing problem](#user-facing-problem)
+  - [A user's story](#a-users-story)
+- [Proposed solution](#proposed-solution)
   - [How it works](#how-it-works)
   - [Dependencies on non-stable features](#dependencies-on-non-stable-features)
   - [Solving "pay sites without friction" with this approach](#solving-pay-sites-without-friction-with-this-approach)
@@ -72,7 +72,40 @@ page without requiring per-payment prompts. The site can then change what it
 shows; for example, by removing ads or by granting access to member-only
 resources.
 
-## User-facing problem
+## User research
+
+This section summarizes deployment experience with earlier and current
+implementations of Web Monetization.
+
+**Coil.** From 2019 until it closed in 2023, Coil sent Web Monetization payments
+from its paying members to sites through its own browser extension. At the time,
+sites declared a payment pointer with
+`<meta name="monetization" content="$wallet.example/alice">`. Coil paid the
+sites its members visited, so many sites added the tag to earn from them.
+Chromium counts pages that use this tag in the top-level frame. According to
+[Chrome Platform Status](https://chromestatus.com/metrics/feature/timeline/popularity/3119)
+(`HTMLMetaElementMonetization`), the tag appeared on about 0.03% of page loads
+in Chrome during 2021 and 2022, with a peak of about 0.048% in April 2021. In
+April 2023, when Coil stopped making payments, usage fell to about 0.013%.
+
+**The Web Monetization browser extension.** The Interledger Foundation now
+maintains the
+[Web Monetization browser extension](https://github.com/interledger/web-monetization-extension)
+for Chrome, Firefox, Edge, and Safari. As of November 2026, the various browser
+extension stores list about 160 users on Chrome, about 30 on Edge, and about 17
+daily users on Firefox.
+[Chrome Platform Status](https://chromestatus.com/metrics/feature/timeline/popularity/3120)
+(`HTMLLinkElementMonetization`) shows `<link rel="monetization">` on about
+0.00001% of page loads, with a peak of about 0.002%. Neither counter measures
+payments, only pages that include the markup.
+
+Taken together, these numbers show that sites adopt Web Monetization when users
+can actually pay them. Coil's members gave sites a reason to add the tag. The
+current extension has to be installed and set up separately, which limits how
+many users can pay, and so how many sites have a reason to adopt the link. Built
+into the browser, Web Monetization would remove that step.
+
+### User-facing problem
 
 Most of the web is paid for by advertising, by subscriptions, or by collecting
 and selling user data. Each option has costs for users:
@@ -110,7 +143,7 @@ browser can show what they paid. The blog does not learn who the reader is or
 anything about their financial account. The reader's wallet provider does not
 learn what site the reader visited or what content they read.
 
-### Goals
+## Goals
 
 - **Paying sites without friction.** Once a user has connected a wallet, set a
   budget, and authorized a site, payments to the site need no further steps per
@@ -144,40 +177,7 @@ learn what site the reader visited or what content they read.
   sent. It does not enforce access to content. Sites that gate content must
   verify payments themselves.
 
-## User research
-
-This section summarizes deployment experience with earlier and current
-implementations of Web Monetization.
-
-**Coil.** From 2019 until it closed in 2023, Coil sent Web Monetization payments
-from its paying members to sites through its own browser extension. At the time,
-sites declared a payment pointer with
-`<meta name="monetization" content="$wallet.example/alice">`. Coil paid the
-sites its members visited, so many sites added the tag to earn from them.
-Chromium counts pages that use this tag in the top-level frame. According to
-[Chrome Platform Status](https://chromestatus.com/metrics/feature/timeline/popularity/3119)
-(`HTMLMetaElementMonetization`), the tag appeared on about 0.03% of page loads
-in Chrome during 2021 and 2022, with a peak of about 0.048% in April 2021. In
-April 2023, when Coil stopped making payments, usage fell to about 0.013%.
-
-**The Web Monetization browser extension.** The Interledger Foundation now
-maintains the
-[Web Monetization browser extension](https://github.com/interledger/web-monetization-extension)
-for Chrome, Firefox, Edge, and Safari. As of November 2026, the various browser
-extension stores list about 160 users on Chrome, about 30 on Edge, and about 17
-daily users on Firefox.
-[Chrome Platform Status](https://chromestatus.com/metrics/feature/timeline/popularity/3120)
-(`HTMLLinkElementMonetization`) shows `<link rel="monetization">` on about
-0.00001% of page loads, with a peak of about 0.002%. Neither counter measures
-payments, only pages that include the markup.
-
-Taken together, these numbers show that sites adopt Web Monetization when users
-can actually pay them. Coil's members gave sites a reason to add the tag. The
-current extension has to be installed and set up separately, which limits how
-many users can pay, and so how many sites have a reason to adopt the link. Built
-into the browser, Web Monetization would remove that step.
-
-## Proposed approach
+## Proposed solution
 
 ### How it will work
 
