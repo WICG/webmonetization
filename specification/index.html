@@ -362,6 +362,43 @@
     </section>
     <section>
       <h2>
+        Monetization status
+      </h2>
+      <p>
+        User agents SHOULD provide controls to disable Web Monetization
+        completely and on a per-[=origin=] basis via a wallet management
+        interface. User agents SHOULD provide a user interface that allows
+        users to view and adjust these preferences.
+      </p>
+      <p class="note">
+        There are multiple layers of control over Web Monetization: the user
+        controls whether monetization is enabled in their browser, the website
+        can control whether monetization is allowed via <a href=
+        "#permissions-policy">Permissions Policy</a>, and the website can
+        restrict which wallet addresses are allowed via <a href=
+        "#content-security-policy">Content Security Policy</a>. All three
+        mechanisms work together to ensure monetization only occurs when all
+        parties consent.
+      </p>
+      <p>
+        To <dfn>check for enabled monetization</dfn>, given a [=payment
+        session=] |session|, perform the following steps:
+      </p>
+      <ol>
+        <li>Let |document:Document| be |session|'s [=payment session/link=]'s
+        [=Node/node document=]
+        </li>
+        <li>If the user agent's user preferences specify that Web Monetization
+        is either completely disabled or disabled specifically for the
+        [=Document/origin=] of the |document|, return false.
+        </li>
+        <li>Return true.
+        </li>
+      </ol>This specification defines a [=payment session condition=] to
+      [=check for enabled monetization=].
+    </section>
+    <section>
+      <h2>
         Link type "monetization"
       </h2>
       <aside class="note" title="Monkey patch 🐒">
