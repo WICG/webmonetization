@@ -1,4 +1,17 @@
-{
-  "src_file": "specification/index.html",
-  "type": "respec"
-}
+[
+  {
+    "src_file": "specification/index.html",
+    "type": "respec",
+    "name": "Web Monetization"
+  },
+  {
+    "src_file": "specification/flows/index.html",
+    "type": "respec",
+    "name": "Web Monetization flows"
+  },
+  {
+    "src_file": "specification/extensions-api/index.html",
+    "type": "respec",
+    "name": "Web Monetization Extensions API"
+  }
+]
