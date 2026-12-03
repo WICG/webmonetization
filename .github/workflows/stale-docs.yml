@@ -2,15 +2,15 @@ name: Stale docs check
 
 on:
   schedule:
-    - cron: '0 9 1 * *'  # 9am on the 1st of every month
-  workflow_dispatch:      # allows manual trigger from the Actions tab
+    - cron: "0 9 1 * *" # 9am on the 1st of every month
+  workflow_dispatch: # allows manual trigger from the Actions tab
 
 jobs:
   check-stale-docs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
