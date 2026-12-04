@@ -326,11 +326,12 @@
         </p>
         <p>
           The <dfn>payment initiation steps</dfn> algorithm is
-          implementation-defined. It takes a [=payment session=] and returns
-          either a [=payment=] or failure. The steps attempt to start a payment
-          to the [=monetization receiver=]. They may complete a payment
-          asynchronously, so an initiated payment is not a guarantee that the
-          [=monetization receiver=] has received the amount.
+          implementation-defined. It takes a [=payment session=] and a
+          {{PaymentCurrencyAmount}}, and returns either a [=payment=] or
+          failure. The steps attempt to start a payment to the [=monetization
+          receiver=]. They may complete a payment asynchronously, so an
+          initiated payment is not a guarantee that the [=monetization
+          receiver=] has received the amount.
         </p>
         <p>
           To <dfn>initiate a payment</dfn> given |session| and |amount|, run

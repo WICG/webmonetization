@@ -140,7 +140,6 @@
             <li>Remove |session| from the [=sessions list=].</li>
           </ol>
         </li>
-        <li>The user agent MUST cancel any scheduled payment work for |session|.</li>
       </ol>
     </div>
   </section>
@@ -184,7 +183,7 @@
     </div>
 
     <div class="algorithm">
-      <p>The <a href="WebMonetization/#dfn-payment-initiation-steps">payment initiation steps</a>, given |session:Session| and |amount:PaymentCurrencyAmount|, are:</p>
+      <p>The <a data-cite="WebMonetization/#dfn-payment-initiation-steps">payment initiation steps</a>, given |session:Session| and |amount:PaymentCurrencyAmount|, are:</p>
       <ol>
         <li>If |session|'s {{Session/incomingPaymentId}} is null, perform the following steps:
           <ol>
