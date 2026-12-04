@@ -513,6 +513,12 @@
         </li>
         <li>
           <p>
+            If |element|'s [=relevant settings object=] is not a [=secure
+            context=], return false.
+          </p>
+        </li>
+        <li>
+          <p>
             Set |request|'s [=request/initiator=] to "`document`".
           </p>
         </li>
@@ -841,6 +847,23 @@
           The user agent SHOULD retain a granted "monetization" permission
           until the user revokes it.
         </dd>
+        <dt>
+          [=powerful feature/permission query algorithm|Permission query
+          algorithm=]
+        </dt>
+        <dd>
+          Given |permissionDesc| and |status|, set |status|'s
+          {{PermissionStatus/state}} to {{PermissionState/"granted"}} if
+          |permissionDesc|'s [=permission state=] is
+          {{PermissionState/"granted"}}, and to {{PermissionState/"prompt"}}
+          otherwise.
+          <aside class="note">
+            <p>
+              The "denied" permission state is not revealed to avoid exposing
+              the fact that the has set up a wallet.
+            </p>
+          </aside>
+        </dd>
       </dl>
       <p>
         At implementation-defined times, the user agent MAY [=request
@@ -849,8 +872,8 @@
         that the [=permission state=] remains {{PermissionState/"prompt"}}.
       </p>
       <p>
-        To <dfn>check for granted permission</dfn> given |session|, perform the
-        following steps:
+        To <dfn>check for granted permission</dfn> given a [=payment session=]
+        |session|, perform the following steps:
       </p>
       <ol class="algorithm">
         <li>Let |document| be |session|'s [=payment session/link=]'s
@@ -867,8 +890,8 @@
         </li>
       </ol>
       <p>
-        This section defines a [=payment session condition=] to [=check for
-        granted permission=].
+        This specification defines a [=payment session condition=] to [=check
+        for granted permission=].
       </p>
     </section>
     <section id="permissions-policy" data-cite="permissions-policy">
