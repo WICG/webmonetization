@@ -10,7 +10,7 @@ interface Props {
     Record<`utm_${'source' | 'medium' | 'content' | 'campaign'}`, string>
   >
   includeGitHub?: boolean
-  variant?: 'docs' | 'pages'
+  variant?: 'docs' | 'pages' | 'hero'
 }
 
 const lang = getLangFromUrl(Astro.url)
@@ -204,6 +204,30 @@ const toURL = (url: string) => {
   .pages img {
     width: 3.75rem;
     height: 3.75rem;
+  }
+
+  /* Hero variant */
+  ul.hero {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: 0;
+  }
+
+  .hero a {
+    padding: var(--padding-xs);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-silver-200);
+    transition: border-color 0.2s ease-in-out;
+  }
+
+  .hero a:hover,
+  .hero a:focus-visible {
+    border-color: var(--color-purple-100);
+  }
+
+  .hero img {
+    width: 2rem;
+    height: 2rem;
   }
 
   @media screen and (max-width: 767px) {

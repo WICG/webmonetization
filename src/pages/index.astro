@@ -9,6 +9,7 @@ import HeroWrapper from '../components/pages/HeroWrapper.astro'
 import WalletList from '../components/pages/WalletList.astro'
 import PillTag from '../components/pages/PillTag.astro'
 import UpdatesSection from '../components/pages/UpdatesSection.astro'
+import ExtensionLinks from '../components/ExtensionLinks.astro'
 import hero from '@assets/hero-img.svg'
 import publisherInactive from '@assets/audience-publisher.png'
 import publisherActive from '@assets/animations/audience-publisher.mp4'
@@ -37,13 +38,6 @@ const t = useTranslations(lang)
           Web Monetization connects publishers, creators and their audiences,
           turning engagement into revenue.
         </p>
-        <a
-          class="btn primary flexible hero-btn"
-          href="#start"
-          data-umami-event="Home page link - Get started today"
-        >
-          Get started today
-        </a>
       </div>
       <div class="hero-img">
         <img
@@ -54,9 +48,138 @@ const t = useTranslations(lang)
           height={hero.height}
         />
       </div>
+      <div class="hero-actions">
+        <div class="hero-action">
+          <h2 class="hero-action-title">Support creators as you browse</h2>
+          <p class="hero-action-text">
+            Install the free Web Monetization extension, connect your wallet and
+            set your budget.
+          </p>
+          <ExtensionLinks variant="hero" utm={{ utm_campaign: 'home_hero' }} />
+          <a
+            class="hero-action-link"
+            href="/supporters/get-started/"
+            data-umami-event="Home page link - Hero supporters get started"
+          >
+            How it works →
+          </a>
+        </div>
+        <div class="divider vertical" aria-hidden="true"></div>
+        <div class="hero-action">
+          <h2 class="hero-action-title">Get paid for your content</h2>
+          <p class="hero-action-text">
+            Type your wallet address into the tag, then paste it into your
+            site's <code>&lt;head&gt;</code>.
+          </p>
+          <div class="hero-snippet">
+            <code id="hero-link-tag">
+              <span>&lt;link rel="monetization" href="</span>
+              <input
+                id="hero-wallet"
+                class="hero-wallet-input"
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Your wallet address"
+                placeholder="https://wallet.example/you"
+              />
+              <span>" /&gt;</span>
+            </code>
+            <button
+              class="hero-copy"
+              type="button"
+              id="hero-copy"
+              data-umami-event="Home page - Hero copy link tag"
+            >
+              Copy
+            </button>
+          </div>
+          <a
+            class="hero-action-link"
+            href="#wallets"
+            data-umami-event="Home page link - Hero wallets"
+          >
+            Need a wallet address?
+          </a>
+        </div>
+      </div>
     </div>
   </HeroWrapper>
-  <section class="section" id="start">
+  <script>
+    const wallet = document.getElementById('hero-wallet') as HTMLInputElement
+    const copy = document.getElementById('hero-copy')
+    if (wallet && copy) {
+      const fit = () => {
+        wallet.size = Math.max(
+          wallet.value.length || wallet.placeholder.length,
+          8
+        )
+      }
+      // Normalize payment pointers ($wallet.example/you) and bare addresses
+      // (wallet.example/you) to https:// URLs
+      const address = () => {
+        const value = wallet.value.trim()
+        if (!value) return ''
+        if (value.startsWith('$')) return `https://${value.slice(1)}`
+        if (!/^[a-z][a-z\d+.-]*:\/\//i.test(value)) return `https://${value}`
+        return value
+      }
+      const tag = () =>
+        `<link rel="monetization" href="${address() || wallet.placeholder}" />`
+      fit()
+      wallet.addEventListener('input', () => {
+        fit()
+        wallet.classList.remove('invalid')
+      })
+      wallet.addEventListener('change', () => {
+        wallet.value = address()
+        fit()
+      })
+      const isValid = (value: string) => {
+        if (!value || /["<>\s]/.test(value)) return false
+        try {
+          return new URL(value).protocol === 'https:'
+        } catch {
+          return false
+        }
+      }
+      let resetTimer: ReturnType<typeof setTimeout> | undefined
+      const flash = (label: string) => {
+        copy.textContent = label
+        clearTimeout(resetTimer)
+        resetTimer = setTimeout(() => (copy.textContent = 'Copy'), 2000)
+      }
+      copy.addEventListener('click', async () => {
+        if (!isValid(address())) {
+          wallet.classList.add('invalid')
+          wallet.focus()
+          return
+        }
+        try {
+          await navigator.clipboard.writeText(tag())
+          flash('Copied!')
+        } catch {
+          flash('Copy failed')
+        }
+      })
+
+      // A text selection skips the <input>'s value, so when the selection
+      // lies within the snippet, copy the complete tag instead.
+      const snippet = document.getElementById('hero-link-tag')
+      document.addEventListener('copy', (e) => {
+        if (!snippet || e.target === wallet || !address()) return
+        const selection = window.getSelection()
+        if (!selection || selection.isCollapsed || !selection.rangeCount) return
+        const range = selection.getRangeAt(0)
+        if (!snippet.contains(range.commonAncestorContainer)) return
+        if (!selection.containsNode(wallet, true)) return
+        e.clipboardData?.setData('text/plain', tag())
+        e.preventDefault()
+      })
+    }
+  </script>
+  <section class="section info-section" id="start">
     <div class="contentWrapper">
       <div class="textbox-info">
         <div class="textbox-content">
@@ -75,6 +198,14 @@ const t = useTranslations(lang)
             Monetization enables real-time wallet-to-wallet transfers through
             its free-to-use, frictionless model.
           </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section info-section" id="wallets">
+    <div class="contentWrapper">
+      <div class="textbox-info">
+        <div class="textbox-content">
           <h2 class="font-h3">Compatible wallets</h2>
         </div>
         {wallets.length > 0 && (
@@ -93,6 +224,12 @@ const t = useTranslations(lang)
             Add them by creating a PR!
           </a>
         </p>
+      </div>
+    </div>
+  </section>
+  <section class="section info-section" id="contribute">
+    <div class="contentWrapper">
+      <div class="textbox-info">
         <div class="textbox-content">
           <h2 class="font-h3">Contribute to Web Monetization</h2>
           <p>
@@ -249,24 +386,126 @@ const t = useTranslations(lang)
   .hero-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-4xl);
+    gap: var(--spacing-2xl) var(--spacing-4xl);
   }
 
   .heading-wrapper {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2xl);
-    justify-content: space-around;
+    gap: var(--spacing-lg);
+    justify-content: center;
   }
 
   .heading-wrapper h1 {
     margin: 0;
-    font: var(--font-display-2);
+    font: var(--font-h1);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .hero-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 0.25rem 1fr;
+    gap: var(--spacing-2xl);
+    padding: var(--padding-2xl);
+    background: var(--color-white);
+    border-radius: var(--pill-rounding);
+  }
+
+  .hero-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .hero-action-title {
+    margin: 0;
+    font: var(--font-h4);
+  }
+
+  .hero-action-text {
+    margin: 0;
+    color: var(--helper-text-default);
+  }
+
+  .hero-action-link {
+    font: var(--font-standard-bold);
+    color: var(--default-font-color);
+  }
+
+  .hero-snippet {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+    padding: var(--padding-xs) var(--padding-xs) var(--padding-xs)
+      var(--padding-md);
+    border-radius: var(--moderate-rounding);
+    background: var(--color-purple-800);
+  }
+
+  .hero-snippet code {
+    flex: 1;
+    padding: 0;
+    background: none;
+    white-space: normal;
+    color: var(--color-mint-100);
+    font:
+      0.875rem/1.25rem ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    overflow-wrap: anywhere;
+  }
+
+  input.hero-wallet-input {
+    field-sizing: content;
+    min-width: 8ch;
+    max-width: 100%;
+    padding: 0 var(--padding-3xs);
+    border: none;
+    border-bottom: 1px dashed var(--color-orange-100);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-orange-100);
+    font: inherit;
+  }
+
+  input.hero-wallet-input::placeholder {
+    color: var(--color-orange-100);
+    opacity: 0.6;
+  }
+
+  input.hero-wallet-input:focus {
+    outline: 2px solid var(--color-orange-300);
+    outline-offset: 1px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  input.hero-wallet-input.invalid {
+    border-bottom: 1px solid var(--color-red-300);
+    outline-color: var(--color-red-300);
+  }
+
+  .hero-copy {
+    padding: var(--padding-2xs) var(--padding-sm);
+    border: 1px solid var(--color-purple-100);
+    border-radius: var(--slight-rounding);
+    background: transparent;
+    color: var(--color-white);
+    font: var(--font-small-bold);
+    cursor: pointer;
+  }
+
+  .hero-copy:hover,
+  .hero-copy:focus-visible {
+    background: var(--color-purple-600);
   }
 
   .hero-img {
     width: 100%;
-    max-height: 50vh;
+    max-height: 32vh;
     max-width: 80vw;
     display: flex;
     align-self: center;
@@ -284,6 +523,10 @@ const t = useTranslations(lang)
 
   .heroTagline {
     font: var(--font-h5);
+  }
+
+  .info-section + .info-section {
+    padding-block-start: var(--spacing-2xl);
   }
 
   .textbox-info {
@@ -457,13 +700,58 @@ const t = useTranslations(lang)
 
   @media screen and (max-width: 767px) {
     .hero-content {
-      grid-template-columns: 1fr;
-      gap: var(--spacing-2xl);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-lg);
       text-align: center;
     }
 
-    .hero-btn {
+    .heroTagline {
+      margin: 0;
+      font: var(--font-standard-regular);
+    }
+
+    .hero-img {
       display: none;
+    }
+
+    .hero-actions {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-lg);
+      padding: var(--padding-lg) var(--padding-md);
+      text-align: start;
+    }
+
+    .hero-actions .divider {
+      display: none;
+    }
+
+    .hero-action + .divider + .hero-action {
+      padding-top: var(--padding-lg);
+      border-top: 1px solid var(--color-silver-200);
+    }
+
+    .hero-action-title {
+      font: var(--font-h6);
+    }
+
+    .hero-action-text {
+      font: var(--font-small-regular);
+    }
+
+    .hero-snippet {
+      flex-direction: column;
+      align-items: stretch;
+      padding: var(--padding-sm);
+    }
+
+    input.hero-wallet-input {
+      display: block;
+      width: 100%;
+      margin-block: var(--spacing-2xs);
+    }
+
+    .hero-copy {
+      padding: var(--padding-xs);
     }
 
     .heading-wrapper h1 {
