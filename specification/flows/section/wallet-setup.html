@@ -34,7 +34,7 @@
   <section class="algorithm">
   <h3>Connecting a wallet</h3>
 
-  <p>The user can initiate the wallet setup from the [=setup page=].</p>
+  <p>The user can initiate the wallet setup from the [=setup page=], which runs the [=start a wallet connection=] algorithm.</p>
   <p>
     The [=setup page=] UI allows the user to enter: (1) a [=wallet address=]; (2) a spending budget; and
     (3) a renewal monthly flag.
@@ -58,12 +58,6 @@
           </li>
           <li>Run the [=disconnect a wallet=] algorithm.</li>
         </ol>
-        <p class="note">
-          Disconnecting first means the previous grant is cancelled with its authorization server and the
-          previous connection's wallet, grant and keys are removed from {{Storage}}. A failed wallet setup therefore
-          never leaves new state next to an old wallet and grant. The previous {{Storage/maxRateOfPay}} may be
-          retained (see [=clear wallet data=]) until the new connection is stored.
-        </p>
       </li>
       <li>
         If the result of the [=get auth keys=] algorithm is null, run the [=generate an Ed25519 key pair=] algorithm.
@@ -95,29 +89,12 @@
         <ol>
           <li>
             Run the [=send a cancel grant request=] algorithm with |continueUri|, |continueAccessToken| and false.
-            <p class="note">
-              This revokes the pending grant with the authorization server so that the user cannot still approve it
-              after the wallet setup has failed. If the grant is already gone, for example because the user declined
-              it, the request fails. The failure is ignored and the user is not notified, because the wallet setup
-              has already failed.
-            </p>
           </li>
           <li>Run the [=clear wallet data=] algorithm.</li>
         </ol>
       </li>
       <li>Return failure.</li>
     </ol>
-    <p class="note">
-      If the wallet setup fails before a grant is requested, for example because the [=wallet address=] cannot be
-      resolved, {{Storage}} is left unchanged. The key pair is kept and reused by the next [=start a wallet connection=],
-      so the public key the user has already registered stays valid. Once a grant was requested, the key pair is
-      removed together with any other state of the failed wallet setup, and the next wallet connection generates a
-      new key pair that the user has to register with their wallet provider.
-    </p>
-    <p class="note">
-      Because any previously connected wallet was disconnected before the wallet setup started, this only removes
-      state created by the failed wallet setup.
-    </p>
   </div>
 
   <p>To <dfn>process the wallet setup</dfn>, given a string |walletAddress:DOMString|
@@ -206,10 +183,6 @@
             <li>Increase |wait| by 5.</li>
             <li>[=iteration/Continue=].</li>
           </ol>
-          <p class="note">
-            A network error, a server error or a GNAP `too_fast` error does not end the wallet setup, because the user
-            may still be approving the grant. The browser backs off and tries again.
-          </p>
         </li>
         <li>
           If |result| is failure, return the result of running [=abort wallet setup=] with
@@ -226,11 +199,6 @@
             <li>If |result|'s {{Continue/wait}} exists, set |baseWait| to the greater of |result|'s {{Continue/wait}} and 1.</li>
             <li>Set |wait| to |baseWait|.</li>
           </ol>
-          <p class="note">
-            Each continuation response replaces the previous continuation handle, including its URI. Any back-off
-            from earlier retries is dropped, so polling continues at the interval requested by the
-            authorization server, or the default interval if it did not request one.
-          </p>
         </li>
         <li>
           Otherwise, return the result of running [=abort wallet setup=] with |continueUri| and |continueAccessToken|.

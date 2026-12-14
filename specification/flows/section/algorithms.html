@@ -486,10 +486,6 @@
                   </li>
                   <li>Abort these steps.</li>
                 </ol>
-                <p class="note">
-                  Any other error response, such as a <a data-cite="GNAP#name-error-response">GNAP error</a> with
-                  code `user_denied`, `request_denied`, `invalid_continuation` or `expired`, leaves |result| as failure.
-                </p>
               </li>
               <li>
                 Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
@@ -620,6 +616,7 @@
             Run the [=generate an HTTP message signature=] algorithm on |request|
             with |userWalletGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
           </li>
+          <li>Let |rotatedAccessToken| be failure.</li>
           <li>
             Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to the following steps,
             given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
@@ -628,19 +625,20 @@
                 Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
               </li>
               <li>
-                If |json| does not have an `access_token` property that is an object, return failure.
+                If |json| does not have an `access_token` property that is an object, abort these steps.
               </li>
               <li>
-                Convert |json|.access_token to an {{ AccessToken }}, |rotatedAccessToken|.
+                Convert |json|.access_token to an {{ AccessToken }}, |accessTokenResponse:AccessToken|.
               </li>
               <li>
-                If the previous step failed, return failure.
+                If the previous step failed, abort these steps.
               </li>
               <li>
-                Return |rotatedAccessToken|.
+                Set |rotatedAccessToken| to |accessTokenResponse|.
               </li>
             </ol>
           </li>
+          <li>Return |rotatedAccessToken|.</li>
         </ol>
       </div>
       <aside class="note">
