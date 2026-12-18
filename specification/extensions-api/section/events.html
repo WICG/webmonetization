@@ -1,103 +1,123 @@
 <section id="events">
-  <h2>Events</h2>
-
+  <h2>
+    Events
+  </h2>
   <p>
-    Events in this namespace are scoped to a [[WebMonetization]]
-    session. Each event callback receives a
-    {{monetization/Session}} dictionary identifying the affected
-    session and the document it belongs to.
+    Events in this namespace are scoped to a [[WebMonetization]] session. Each
+    event callback receives a {{monetization/Session}} dictionary identifying
+    the affected session and the document it belongs to.
   </p>
-
   <section data-dfn-for="monetization">
-    <h3><dfn>onStarted</dfn></h3>
-
+    <h3>
+      <dfn>onStarted</dfn>
+    </h3>
     <pre class="example">browser.monetization.onStarted.addListener(
   callback: function,
 )</pre>
-
     <p>
       Fired when a [[WebMonetization]] session starts in a document.
     </p>
-
-    <h4>Parameters</h4>
+    <h4>
+      Parameters
+    </h4>
     <dl>
-      <dt><code>callback</code></dt>
+      <dt>
+        <code>callback</code>
+      </dt>
       <dd>
-        <p>The <code>callback</code> parameter looks like:</p>
+        <p>
+          The <code>callback</code> parameter looks like:
+        </p>
         <pre>(session: {{monetization/Session}}) =&gt; void</pre>
         <dl>
-          <dt><code>session</code></dt>
-          <dd>The {{monetization/Session}} for the session that
-            started.</dd>
+          <dt>
+            <code>session</code>
+          </dt>
+          <dd>
+            The {{monetization/Session}} for the session that started.
+          </dd>
         </dl>
       </dd>
     </dl>
   </section>
-
   <section data-dfn-for="monetization">
-    <h3><dfn>onStopped</dfn></h3>
-
+    <h3>
+      <dfn>onStopped</dfn>
+    </h3>
     <pre class="example">browser.monetization.onStopped.addListener(
   callback: function,
 )</pre>
-
     <p>
-      Fired when a [[WebMonetization]] session ends. This occurs when
-      the tab is closed, the document navigates away, or the session
-      is explicitly stopped.
+      Fired when a [[WebMonetization]] session ends. This occurs when the tab
+      is closed, the document navigates away, or the session is explicitly
+      stopped.
     </p>
-
-    <h4>Parameters</h4>
+    <h4>
+      Parameters
+    </h4>
     <dl>
-      <dt><code>callback</code></dt>
+      <dt>
+        <code>callback</code>
+      </dt>
       <dd>
-        <p>The <code>callback</code> parameter looks like:</p>
+        <p>
+          The <code>callback</code> parameter looks like:
+        </p>
         <pre>(session: {{monetization/Session}}) =&gt; void</pre>
         <dl>
-          <dt><code>session</code></dt>
-          <dd>The {{monetization/Session}} for the session that
-            stopped.</dd>
+          <dt>
+            <code>session</code>
+          </dt>
+          <dd>
+            The {{monetization/Session}} for the session that stopped.
+          </dd>
         </dl>
       </dd>
     </dl>
   </section>
-
   <section>
-    <h3>Event ordering</h3>
-
+    <h3>
+      Event ordering
+    </h3>
     <p>
-      For a given session, an {{monetization/onStarted}} event is
-      always delivered before the corresponding
-      {{monetization/onStopped}} event. A document with multiple
-      concurrent sessions receives a separate
-      {{monetization/onStarted}} and {{monetization/onStopped}} pair
-      for each session.
+      For a given session, an {{monetization/onStarted}} event is always
+      delivered before the corresponding {{monetization/onStopped}} event. A
+      document with multiple concurrent sessions receives a separate
+      {{monetization/onStarted}} and {{monetization/onStopped}} pair for each
+      session.
     </p>
   </section>
-
   <section data-dfn-for="monetization">
-    <h3><dfn>onPayment</dfn></h3>
-
+    <h3>
+      <dfn>onPayment</dfn>
+    </h3>
     <pre class="example">browser.monetization.onPayment.addListener(
   callback: function,
 )</pre>
-
     <p>
-      Fired when a payment is sent for a monetization session. The
-      updated budget balance can be retrieved via
-      {{monetization/getWallet()}}.
+      Fired when a payment is sent for a monetization session. The updated
+      budget balance can be retrieved via {{monetization/getWallet()}}.
     </p>
-
-    <h4>Parameters</h4>
+    <h4>
+      Parameters
+    </h4>
     <dl>
-      <dt><code>callback</code></dt>
+      <dt>
+        <code>callback</code>
+      </dt>
       <dd>
-        <p>The <code>callback</code> parameter looks like:</p>
+        <p>
+          The <code>callback</code> parameter looks like:
+        </p>
         <pre>(session: {{monetization/Session}}) =&gt; void</pre>
         <dl>
-          <dt><code>session</code></dt>
-          <dd>The {{monetization/Session}} for the session that
-            triggered the payment.</dd>
+          <dt>
+            <code>session</code>
+          </dt>
+          <dd>
+            The {{monetization/Session}} for the session that triggered the
+            payment.
+          </dd>
         </dl>
       </dd>
     </dl>
