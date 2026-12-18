@@ -1,208 +1,324 @@
 <section id="algorithms">
-  <h2>Algorithms</h2>
-
+  <h2>
+    Algorithms
+  </h2>
   <section>
-    <h3>Wallet address server</h3>
+    <h3>
+      Wallet address server
+    </h3>
     <section>
-      <h4>Wallet address request</h4>
-      <p>The send a wallet address request, refer to the <a data-cite="opwa/operations/get-wallet-address#">Open Payments get wallet address request</a>.</p>
+      <h4>
+        Wallet address request
+      </h4>
+      <p>
+        The send a wallet address request, refer to the <a data-cite=
+        "opwa/operations/get-wallet-address#">Open Payments get wallet address
+        request</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send a wallet address request</dfn>, given a <var data-type="DOMString">walletAddress</var> perform the following steps.
+        When asked to <dfn>send a wallet address request</dfn>, given a
+        <var data-type="DOMString">walletAddress</var> perform the following
+        steps.
         <ol>
-          <li>
-            Let |walletAddressUrl:URL| be the result of running [=URL parser=] with |walletAddress|.
+          <li>Let |walletAddressUrl:URL| be the result of running [=URL
+          parser=] with |walletAddress|.
+          </li>
+          <li>If |walletAddressUrl| [=url/scheme=] is not `https`, return
+          failure.
           </li>
           <li>
-            If |walletAddressUrl| [=url/scheme=] is not `https`, return failure.
-          </li>
-          <li>
-            <p>Let |request| be a new [=request=] as follows:</p>
+            <p>
+              Let |request| be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd>|walletAddressUrl|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"GET"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>null</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to `Accept` and value set to `application/json`.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                |walletAddressUrl|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "GET"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to `Accept` and
+                value set to `application/json`.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Let |details| be null.
+          <li>Let |details| be null.
           </li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody|
-            set to the following steps, given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| and |response|'s [=response/body=]
+          |responseBody|:
             <ol>
-              <li>
-                Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|:
+              <li>Let |json| be the result of [=extract the JSON fetch
+              response=] from |response| and |responseBody|:
               </li>
-              <li>
-                Convert |json| to a {{ WalletAddressDetails }},
-                |walletAddressDetails: WalletAddressDetails|, and
-                include |walletAddressUrl| as the
-                {{WalletAddressDetails/url}} property.
+              <li>Convert |json| to a {{ WalletAddressDetails }},
+              |walletAddressDetails: WalletAddressDetails|, and include
+              |walletAddressUrl| as the {{WalletAddressDetails/url}} property.
               </li>
-              <li>
-                If one of the previous two steps threw an exception, return failure.
+              <li>If one of the previous two steps threw an exception, return
+              failure.
               </li>
-              <li>
-                Set |details| to |walletAddressDetails|.
+              <li>Set |details| to |walletAddressDetails|.
               </li>
             </ol>
           </li>
-          <li>
-            If |details| is null, return failure.
+          <li>If |details| is null, return failure.
           </li>
-          <li>
-            Return |details|.
+          <li>Return |details|.
           </li>
         </ol>
       </div>
     </section>
   </section>
-
   <section>
-    <h3>Authorization server (AS)</h3>
+    <h3>
+      Authorization server (AS)
+    </h3>
     <section>
-      <h4>Outgoing payment and quote grant request</h4>
-      <p>The send an outgoing payment and quote grant requests refers to the <a data-cite="opas/operations/post-continue#">Open Payments grant request</a>.</p>
+      <h4>
+        Outgoing payment and quote grant request
+      </h4>
+      <p>
+        The send an outgoing payment and quote grant requests refers to the
+        <a data-cite="opas/operations/post-continue#">Open Payments grant
+        request</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send an outgoing payment and quote grant request</dfn>,
-        given <a>|walletAddressDetails:WalletAddressDetails|</a>, |budget:number|
-        and |interval:DOMString| perform the following steps.
+        When asked to <dfn>send an outgoing payment and quote grant
+        request</dfn>, given
+        <a>|walletAddressDetails:WalletAddressDetails|</a>, |budget:number| and
+        |interval:DOMString| perform the following steps.
         <ol>
-          <li>
-            Let |authServer:URL| be the result of running [=URL parser=]
-            with |walletAddressDetails|'s {{WalletAddressDetails/authServer}} property.
+          <li>Let |authServer:URL| be the result of running [=URL parser=] with
+          |walletAddressDetails|'s {{WalletAddressDetails/authServer}}
+          property.
           </li>
           <li>
-            <p>Construct a {{ GrantRequest }} |grantRequest: GrantRequest| as follows:</p>
+            <p>
+              Construct a {{ GrantRequest }} |grantRequest: GrantRequest| as
+              follows:
+            </p>
             <ol>
-              <li>
-                Set |grantRequest|'s {{GrantRequest/client}} to a new {{ Client }} object with {{Client/walletAddress}} set to |walletAddressDetails|'s {{WalletAddressDetails/id}} property.
+              <li>Set |grantRequest|'s {{GrantRequest/client}} to a new {{
+              Client }} object with {{Client/walletAddress}} set to
+              |walletAddressDetails|'s {{WalletAddressDetails/id}} property.
               </li>
-              <li>
-                Set |grantRequest|'s {{GrantRequest/interact}} to a new {{ Interact }} with {{Interact/start}} set to `["redirect"]`.
+              <li>Set |grantRequest|'s {{GrantRequest/interact}} to a new {{
+              Interact }} with {{Interact/start}} set to `["redirect"]`.
               </li>
-              <li>
-                Let |quoteAccess| be a new {{ Access }} object with:
+              <li>Let |quoteAccess| be a new {{ Access }} object with:
                 <ul>
-                  <li>{{Access/type}} set to `"quote"`</li>
-                  <li>{{Access/actions}} set to `["create"]`</li>
+                  <li>{{Access/type}} set to `"quote"`
+                  </li>
+                  <li>{{Access/actions}} set to `["create"]`
+                  </li>
                 </ul>
               </li>
-              <li>
-                Let |assetScale| be |walletAddressDetails|'s {{WalletAddressDetails/assetScale}} property.
+              <li>Let |assetScale| be |walletAddressDetails|'s
+              {{WalletAddressDetails/assetScale}} property.
               </li>
-              <li>
-                Let |scaledValue| be <code>Math.floor(parseFloat(|budget|) * Math.pow(10, |assetScale|))</code>.
+              <li>Let |scaledValue| be <code>Math.floor(parseFloat(|budget|) *
+              Math.pow(10, |assetScale|))</code>.
               </li>
-              <li>
-                Let |debitAmount| be a new {{ Amount }} object with:
-                  <ul>
-                    <li>{{Amount/value}} set to the result of calling {{Number/toString()}} on |scaledValue|</li>
-                    <li>{{Amount/assetScale}} set to |assetScale|</li>
-                    <li>{{Amount/assetCode}} set to |walletAddressDetails|'s {{WalletAddressDetails/assetCode}} property</li>
-                  </ul>
-              </li>
-              <li>
-                Let |accessLimits| be a new {{ AccessLimits }} object with:
+              <li>Let |debitAmount| be a new {{ Amount }} object with:
                 <ul>
-                  <li>{{AccessLimits/debitAmount}} set to |debitAmount|</li>
-                  <li>{{AccessLimits/interval}} set to |interval|</li>
+                  <li>{{Amount/value}} set to the result of calling
+                  {{Number/toString()}} on |scaledValue|
+                  </li>
+                  <li>{{Amount/assetScale}} set to |assetScale|
+                  </li>
+                  <li>{{Amount/assetCode}} set to |walletAddressDetails|'s
+                  {{WalletAddressDetails/assetCode}} property
+                  </li>
                 </ul>
               </li>
-              <li>
-                Let |paymentAccess| be a new {{ Access }} object with:
+              <li>Let |accessLimits| be a new {{ AccessLimits }} object with:
                 <ul>
-                  <li>{{Access/type}} set to `"outgoing-payment"`</li>
-                  <li>{{Access/actions}} set to `["create", "read"]`</li>
-                  <li>{{Access/identifier}} set to <var>walletAddressDetails</var>'s {{WalletAddressDetails/id}} property</li>
-                  <li>{{Access/limits}} set to |accessLimits|</li>
+                  <li>{{AccessLimits/debitAmount}} set to |debitAmount|
+                  </li>
+                  <li>{{AccessLimits/interval}} set to |interval|
+                  </li>
                 </ul>
               </li>
-              <li>
-                Set |grantRequest|'s {{GrantRequest/access_token}} to a new {{ RequestAccessToken }} with:
+              <li>Let |paymentAccess| be a new {{ Access }} object with:
                 <ul>
-                  <li>{{RequestAccessToken/access}} set to a list containing |quoteAccess| and |paymentAccess|</li>
+                  <li>{{Access/type}} set to `"outgoing-payment"`
+                  </li>
+                  <li>{{Access/actions}} set to `["create", "read"]`
+                  </li>
+                  <li>{{Access/identifier}} set to
+                  <var>walletAddressDetails</var>'s {{WalletAddressDetails/id}}
+                  property
+                  </li>
+                  <li>{{Access/limits}} set to |accessLimits|
+                  </li>
+                </ul>
+              </li>
+              <li>Set |grantRequest|'s {{GrantRequest/access_token}} to a new
+              {{ RequestAccessToken }} with:
+                <ul>
+                  <li>{{RequestAccessToken/access}} set to a list containing
+                  |quoteAccess| and |paymentAccess|
+                  </li>
                 </ul>
               </li>
             </ol>
           </li>
           <li>
-            <p>Let <var>request</var> be a new [=request=] as follows:</p>
+            <p>
+              Let <var>request</var> be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd>|authServer|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"POST"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>the result of running [=serialize a JavaScript value to a JSON string=] on |grantRequest|</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to `Content-Type` and value set to `application/json`.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                |authServer|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "POST"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                the result of running [=serialize a JavaScript value to a JSON
+                string=] on |grantRequest|
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to
+                `Content-Type` and value set to `application/json`.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request|.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request|.
           </li>
-          <li>
-            Let |grant| be null.
+          <li>Let |grant| be null.
           </li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to
-            the following steps, given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| and |response|'s [=response/body=]
+          |responseBody|:
             <ol>
-              <li>
-                Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
+              <li>Let |json| be the result of [=extract the JSON fetch
+              response=] from |response| and |responseBody|.
               </li>
-              <li>
-                Convert |json| to a {{ PendingGrant }}, |grantResponse:PendingGrant|.
+              <li>Convert |json| to a {{ PendingGrant }},
+              |grantResponse:PendingGrant|.
               </li>
-              <li>
-                If one of the previous two steps threw an exception, return failure.
+              <li>If one of the previous two steps threw an exception, return
+              failure.
               </li>
-              <li>
-                Set |grant| to |grantResponse|.
+              <li>Set |grant| to |grantResponse|.
               </li>
             </ol>
           </li>
-          <li>
-            If |grant| is null, return failure.
+          <li>If |grant| is null, return failure.
           </li>
-          <li>
-            Return |grant|.
+          <li>Return |grant|.
           </li>
         </ol>
       </div>
-
       <aside class="example" title="Grant request JSON payload">
-        <p>This payload has the type {{GrantRequest}}.</p>
+        <p>
+          This payload has the type {{GrantRequest}}.
+        </p>
         <pre class="json">
         {
           "access_token": {
@@ -252,123 +368,194 @@
         </pre>
       </aside>
     </section>
-
     <section>
-      <h4>Incoming payment grant request</h4>
-      <p>The incoming payment grant request refers to
-        the <a data-cite="opas/operations/post-request#">Open Payments grant request</a>.
-        This request is non-interactive: implementations MUST NOT include an {{GrantRequest.interact}} and
-        the authorization server will return a {{Grant}} directly if successful.</p>
+      <h4>
+        Incoming payment grant request
+      </h4>
+      <p>
+        The incoming payment grant request refers to the <a data-cite=
+        "opas/operations/post-request#">Open Payments grant request</a>. This
+        request is non-interactive: implementations MUST NOT include an
+        {{GrantRequest.interact}} and the authorization server will return a
+        {{Grant}} directly if successful.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send an incoming payment grant request</dfn>, given |websiteWalletAddressDetails:WalletAddressDetails| and |authKeys:AuthKeys|,
-        perform the following steps.
+        When asked to <dfn>send an incoming payment grant request</dfn>, given
+        |websiteWalletAddressDetails:WalletAddressDetails| and
+        |authKeys:AuthKeys|, perform the following steps.
         <ol>
-          <li>
-            Let |authServer:URL| be the result of running [=URL parser=] with |websiteWalletAddressDetails|'s {{WalletAddressDetails/authServer}} property.
+          <li>Let |authServer:URL| be the result of running [=URL parser=] with
+          |websiteWalletAddressDetails|'s {{WalletAddressDetails/authServer}}
+          property.
+          </li>
+          <li>Let |publicKeyBytes:byte sequence| be the result of
+          [=forgiving-base64 decode|forgiving-base64 decoding=] with
+          |authKeys|'s {{AuthKeys/publicKey}} property.
+          </li>
+          <li>If |publicKeyBytes| is failure, then return failure.
+          </li>
+          <li>Let |decodedPublicKey| be the result of [=parse JSON bytes to an
+          infra value|parsing JSON bytes to an infra value=] with
+          |publicKeyBytes|.
+          </li>
+          <li data-cite="infra">If |decodedPublicKey| is a parsing exception or
+          is not a [=map=], then return failure.
+          </li>
+          <li data-cite="infra">[=list/For each=] |member| of « "alg", "crv",
+          "kid", "kty", "x" »: if |decodedPublicKey|[|member|] does not
+          [=map/exist=] or is not a [=string=], then return failure.
           </li>
           <li>
-            Let |publicKeyBytes:byte sequence| be the result of [=forgiving-base64 decode|forgiving-base64 decoding=] with |authKeys|'s {{AuthKeys/publicKey}} property.
-          </li>
-          <li>
-            If |publicKeyBytes| is failure, then return failure.
-          </li>
-          <li>
-            Let |decodedPublicKey| be the result of [=parse JSON bytes to an infra value|parsing JSON bytes to an infra value=] with |publicKeyBytes|.
-          </li>
-          <li data-cite="infra">
-            If |decodedPublicKey| is a parsing exception or is not a [=map=], then return failure.
-          </li>
-          <li data-cite="infra">
-            [=list/For each=] |member| of « "alg", "crv", "kid", "kty", "x" »: if |decodedPublicKey|[|member|] does not [=map/exist=] or is not a [=string=], then return failure.
-          </li>
-          <li>
-            <p>Construct a {{ GrantRequest }} |grantRequest: GrantRequest| as follows:</p>
+            <p>
+              Construct a {{ GrantRequest }} |grantRequest: GrantRequest| as
+              follows:
+            </p>
             <ol>
-              <li>
-                Let |jwk:ClientJwk| be a new {{ ClientJwk }} object with:
+              <li>Let |jwk:ClientJwk| be a new {{ ClientJwk }} object with:
                 <ul>
-                  <li>{{ClientJwk/alg}} set to |decodedPublicKey|["alg"]</li>
-                  <li>{{ClientJwk/crv}} set to |decodedPublicKey|["crv"]</li>
-                  <li>{{ClientJwk/kid}} set to |decodedPublicKey|["kid"]</li>
-                  <li>{{ClientJwk/kty}} set to |decodedPublicKey|["kty"]</li>
-                  <li>{{ClientJwk/x}} set to |decodedPublicKey|["x"]</li>
+                  <li>{{ClientJwk/alg}} set to |decodedPublicKey|["alg"]
+                  </li>
+                  <li>{{ClientJwk/crv}} set to |decodedPublicKey|["crv"]
+                  </li>
+                  <li>{{ClientJwk/kid}} set to |decodedPublicKey|["kid"]
+                  </li>
+                  <li>{{ClientJwk/kty}} set to |decodedPublicKey|["kty"]
+                  </li>
+                  <li>{{ClientJwk/x}} set to |decodedPublicKey|["x"]
+                  </li>
                 </ul>
               </li>
-              <li>
-                Set |grantRequest|'s {{GrantRequest/client}} to a new {{ Client }} object with {{Client/jwk}} set to |jwk|.
+              <li>Set |grantRequest|'s {{GrantRequest/client}} to a new {{
+              Client }} object with {{Client/jwk}} set to |jwk|.
               </li>
-              <li>
-                Let |incomingPaymentAccess| be a new {{ Access }} object with:
+              <li>Let |incomingPaymentAccess| be a new {{ Access }} object
+              with:
                 <ul>
-                  <li>{{Access/type}} set to `"incoming-payment"`</li>
-                  <li>{{Access/actions}} set to `["create"]`</li>
-                  <li>{{Access/identifier}} set to |websiteWalletAddressDetails|'s {{WalletAddressDetails/id}} property</li>
+                  <li>{{Access/type}} set to `"incoming-payment"`
+                  </li>
+                  <li>{{Access/actions}} set to `["create"]`
+                  </li>
+                  <li>{{Access/identifier}} set to
+                  |websiteWalletAddressDetails|'s {{WalletAddressDetails/id}}
+                  property
+                  </li>
                 </ul>
               </li>
-              <li>
-                Set |grantRequest|'s {{GrantRequest/access_token}} to a new {{ RequestAccessToken }} with:
+              <li>Set |grantRequest|'s {{GrantRequest/access_token}} to a new
+              {{ RequestAccessToken }} with:
                 <ul>
-                  <li>{{RequestAccessToken/access}} set to a list containing |incomingPaymentAccess|</li>
+                  <li>{{RequestAccessToken/access}} set to a list containing
+                  |incomingPaymentAccess|
+                  </li>
                 </ul>
               </li>
             </ol>
           </li>
           <li>
-            <p>Let <var>request</var> be a new [=request=] as follows:</p>
+            <p>
+              Let <var>request</var> be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd><var>authServer</var>
-              <dt>[=request/method=]</dt>
-              <dd>"POST"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>the result of running [=serialize a JavaScript value to a JSON string=] on |grantRequest|</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to `Content-Type` and value set to `application/json`.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                <var>authServer</var>
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "POST"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                the result of running [=serialize a JavaScript value to a JSON
+                string=] on |grantRequest|
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to
+                `Content-Type` and value set to `application/json`.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request|.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request|.
           </li>
-          <li>Let |grant| be null.</li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to the following steps,
-            given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
+          <li>Let |grant| be null.
+          </li>
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| and |response|'s [=response/body=]
+          |responseBody|:
             <ol>
-              <li>
-                Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
+              <li>Let |json| be the result of [=extract the JSON fetch
+              response=] from |response| and |responseBody|.
               </li>
-              <li>
-                Convert |json| to a {{ Grant }}, |grantResponse:Grant|.
+              <li>Convert |json| to a {{ Grant }}, |grantResponse:Grant|.
               </li>
-              <li>
-                If one of the previous two steps threw an exception, return failure.
+              <li>If one of the previous two steps threw an exception, return
+              failure.
               </li>
-              <li>
-                Set |grant| to |grantResponse|.
+              <li>Set |grant| to |grantResponse|.
               </li>
             </ol>
           </li>
-          <li>Return |grant|.</li>
+          <li>Return |grant|.
+          </li>
         </ol>
       </div>
-
-      <p class="note">The access token returned in the {{Grant}} is used to authorize the subsequent
-        <a href="#create-incoming-payment">create incoming payment</a> request.</p>
-
-      <aside class="example" title="Incoming payment grant request JSON payload">
-        <p>This payload has the type {{GrantRequest}}.</p>
+      <p class="note">
+        The access token returned in the {{Grant}} is used to authorize the
+        subsequent <a href="#create-incoming-payment">create incoming
+        payment</a> request.
+      </p>
+      <aside class="example" title=
+      "Incoming payment grant request JSON payload">
+        <p>
+          This payload has the type {{GrantRequest}}.
+        </p>
         <pre class="json">
         {
           "access_token": {
@@ -411,164 +598,265 @@
         </pre>
       </aside>
     </section>
-
     <section>
-      <h4>Continue grant request</h4>
-      <p>The send a continue grant request, refers to the <a data-cite="opas/operations/post-continue#">Open Payments grant request</a>.</p>
+      <h4>
+        Continue grant request
+      </h4>
+      <p>
+        The send a continue grant request, refers to the <a data-cite=
+        "opas/operations/post-continue#">Open Payments grant request</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send a continue grant request</dfn>, given |continueUri:DOMString|, |accessToken:DOMString|, perform the following steps.
+        When asked to <dfn>send a continue grant request</dfn>, given
+        |continueUri:DOMString|, |accessToken:DOMString|, perform the following
+        steps.
         <ol>
-          <li>
-            Let |uri:URL| be the result of running [=URL parser=] with |continueUri|.
+          <li>Let |uri:URL| be the result of running [=URL parser=] with
+          |continueUri|.
+          </li>
+          <li>If |uri| [=url/scheme=] is not `https`, return failure.
           </li>
           <li>
-              If |uri| [=url/scheme=] is not `https`, return failure.
-          </li>
-          <li>
-            <p>Let |request| be a new [=request=] as follows:</p>
+            <p>
+              Let |request| be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd>|uri|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"POST"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to `Content-Type` and value set to `application/json`.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                |uri|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "POST"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to
+                `Content-Type` and value set to `application/json`.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request| with |accessToken|.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request| with |accessToken|.
           </li>
-          <li>Let |result| be failure.</li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to the following steps,
-            given a [=response=] |response| with [=response/body=] |responseBody|:
+          <li>Let |result| be failure.
+          </li>
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| with [=response/body=] |responseBody|:
             <ol>
-              <li>
-                If |response| is a [=network error=], its [=response/status=] is `429`, or its [=response/status=]
-                is in the range 500 to 599, inclusive, set |result| to `"retry"` and abort these steps.
+              <li>If |response| is a [=network error=], its [=response/status=]
+              is `429`, or its [=response/status=] is in the range 500 to 599,
+              inclusive, set |result| to `"retry"` and abort these steps.
               </li>
-              <li>
-                If |response|'s [=response/status=] is not an [=ok status=]:
+              <li>If |response|'s [=response/status=] is not an [=ok status=]:
                 <ol>
-                  <li>
-                    Let |errorJson| be null.
+                  <li>Let |errorJson| be null.
                   </li>
-                  <li>
-                    If |responseBody| is a [=byte sequence=], set |errorJson| to the result of
-                    [=parse JSON bytes to an infra value=] passing |responseBody|. If this throws an exception,
-                    set |errorJson| to null.
+                  <li>If |responseBody| is a [=byte sequence=], set |errorJson|
+                  to the result of [=parse JSON bytes to an infra value=]
+                  passing |responseBody|. If this throws an exception, set
+                  |errorJson| to null.
                     <p class="note">
-                      An error response is not necessarily JSON, for example an HTML error page from a proxy.
+                      An error response is not necessarily JSON, for example an
+                      HTML error page from a proxy.
                     </p>
                   </li>
-                  <li data-cite="infra">
-                    If |errorJson| is a [=map=] and either |errorJson|["error"] is the string `"too_fast"`, or
-                    |errorJson|["error"] is a [=map=] whose "code" member is the string `"too_fast"`,
-                    set |result| to `"retry"`.
+                  <li data-cite="infra">If |errorJson| is a [=map=] and either
+                  |errorJson|["error"] is the string `"too_fast"`, or
+                  |errorJson|["error"] is a [=map=] whose "code" member is the
+                  string `"too_fast"`, set |result| to `"retry"`.
                     <p class="note">
-                      <a data-cite="GNAP#name-error-response">GNAP</a> allows the error to be either a string code or
-                      an object with a `code` member, such as <code>{"error": {"code": "too_fast"}}</code>.
+                      <a data-cite="GNAP#name-error-response">GNAP</a> allows
+                      the error to be either a string code or an object with a
+                      `code` member, such as <code>{"error": {"code":
+                      "too_fast"}}</code>.
                     </p>
                   </li>
-                  <li>Abort these steps.</li>
+                  <li>Abort these steps.
+                  </li>
                 </ol>
               </li>
-              <li>
-                Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
+              <li>Let |json| be the result of [=extract the JSON fetch
+              response=] from |response| and |responseBody|.
               </li>
-              <li>
-                If |json| has an `access_token` member, convert |json| to a {{ Grant }}, |grantResponse:Grant|.
-                Otherwise, convert |json|["continue"] to a {{ Continue }}, |grantResponse:Continue|.
+              <li>If |json| has an `access_token` member, convert |json| to a
+              {{ Grant }}, |grantResponse:Grant|. Otherwise, convert
+              |json|["continue"] to a {{ Continue }}, |grantResponse:Continue|.
                 <p class="note">
-                  A finalized grant includes an access token. A grant that is still pending only returns a new
-                  continuation handle, and does not necessarily repeat the {{PendingGrant/interact}} member, so
-                  it is not converted to a {{PendingGrant}}.
+                  A finalized grant includes an access token. A grant that is
+                  still pending only returns a new continuation handle, and
+                  does not necessarily repeat the {{PendingGrant/interact}}
+                  member, so it is not converted to a {{PendingGrant}}.
                 </p>
               </li>
-              <li>
-                If one of the previous two steps threw an exception, abort these steps.
+              <li>If one of the previous two steps threw an exception, abort
+              these steps.
               </li>
-              <li>Set |result| to |grantResponse|.</li>
+              <li>Set |result| to |grantResponse|.
+              </li>
             </ol>
           </li>
-          <li>
-            Return |result|.
+          <li>Return |result|.
             <p class="note">
-              The result is a {{ Grant }} if the grant was finalized, a {{ Continue }} if the grant is still pending,
-              `"retry"` if the request failed for a transient reason and can be repeated, or failure otherwise.
+              The result is a {{ Grant }} if the grant was finalized, a {{
+              Continue }} if the grant is still pending, `"retry"` if the
+              request failed for a transient reason and can be repeated, or
+              failure otherwise.
             </p>
           </li>
         </ol>
       </div>
     </section>
-
     <section>
-      <h4>Cancel grant request</h4>
-      <p>The cancel grant request, refers to the <a data-cite="opas/operations/delete-continue#">Open Payments cancel grant request</a>.</p>
+      <h4>
+        Cancel grant request
+      </h4>
+      <p>
+        The cancel grant request, refers to the <a data-cite=
+        "opas/operations/delete-continue#">Open Payments cancel grant
+        request</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send a cancel grant request</dfn>, given |continueUri|, |accessToken| and an optional
-        boolean |notifyUser:boolean| (default true), perform the following steps.
+        When asked to <dfn>send a cancel grant request</dfn>, given
+        |continueUri|, |accessToken| and an optional boolean
+        |notifyUser:boolean| (default true), perform the following steps.
         <ol>
-          <li>
-            Let |uri| be the result of running [=URL parser=] with |continueUri|.
+          <li>Let |uri| be the result of running [=URL parser=] with
+          |continueUri|.
+          </li>
+          <li>If |uri| [=url/scheme=] is not `https`, return failure.
           </li>
           <li>
-            If |uri| [=url/scheme=] is not `https`, return failure.
-          </li>
-          <li>
-            <p>Let |request| be a new [=request=] as follows:</p>
+            <p>
+              Let |request| be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/url=]</dt>
-              <dd>|uri|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"DELETE"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to `Content-Type` and value set to `application/json`.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/url=]
+              </dt>
+              <dd>
+                |uri|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "DELETE"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to
+                `Content-Type` and value set to `application/json`.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request| with |accessToken|.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request| with |accessToken|.
           </li>
-          <li>
-            Perform a [=fetch request=] with |request|, given a [=response=]:
+          <li>Perform a [=fetch request=] with |request|, given a [=response=]:
             <ol>
-              <li>
-                If {{"NetworkError"}} is thrown and |notifyUser| is true, notify the user that the browser could not
-                cancel the grant.
+              <li>If {{"NetworkError"}} is thrown and |notifyUser| is true,
+              notify the user that the browser could not cancel the grant.
               </li>
-              <li>
-                If the [=status=] is `204`, the grant was successfully canceled and the storage can be cleared.
+              <li>If the [=status=] is `204`, the grant was successfully
+              canceled and the storage can be cleared.
                 <p class="note">
-                  When clearing the storage all user data should be removed. The only properties
-                  that should not be cleared are: {{Storage/keys}}.
+                  When clearing the storage all user data should be removed.
+                  The only properties that should not be cleared are:
+                  {{Storage/keys}}.
                 </p>
               </li>
             </ol>
@@ -576,180 +864,294 @@
         </ol>
       </div>
     </section>
-
     <section>
-      <h4>Rotate access token</h4>
-      <p>The rotate access token request refers to the <a data-cite="opas/operations/post-token#">Open Payments rotate access token</a>.</p>
+      <h4>
+        Rotate access token
+      </h4>
+      <p>
+        The rotate access token request refers to the <a data-cite=
+        "opas/operations/post-token#">Open Payments rotate access token</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send a rotate access token request</dfn>, given {{Grant}} |userWalletGrant:Grant|, perform the following steps.
+        When asked to <dfn>send a rotate access token request</dfn>, given
+        {{Grant}} |userWalletGrant:Grant|, perform the following steps.
         <ol>
-          <li>
-            Let |manageUrl:URL| be the result of running [=URL parser=] with
-            |userWalletGrant|.{{Grant/access_token}}.{{AccessToken/manage}}.
+          <li>Let |manageUrl:URL| be the result of running [=URL parser=] with
+          |userWalletGrant|.{{Grant/access_token}}.{{AccessToken/manage}}.
           </li>
           <li>
-            <p>Let |request| be a new [=request=] as follows:</p>
+            <p>
+              Let |request| be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd>|manageUrl|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"POST"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>null</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>an empty list</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                |manageUrl|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "POST"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                an empty list
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request|
-            with |userWalletGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request| with
+          |userWalletGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
           </li>
-          <li>Let |rotatedAccessToken| be failure.</li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to the following steps,
-            given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
+          <li>Let |rotatedAccessToken| be failure.
+          </li>
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| and |response|'s [=response/body=]
+          |responseBody|:
             <ol>
-              <li>
-                Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
+              <li>Let |json| be the result of [=extract the JSON fetch
+              response=] from |response| and |responseBody|.
               </li>
-              <li>
-                If |json| does not have an `access_token` property that is an object, abort these steps.
+              <li>If |json| does not have an `access_token` property that is an
+              object, abort these steps.
               </li>
-              <li>
-                Convert |json|.access_token to an {{ AccessToken }}, |accessTokenResponse:AccessToken|.
+              <li>Convert |json|.access_token to an {{ AccessToken }},
+              |accessTokenResponse:AccessToken|.
               </li>
-              <li>
-                If the previous step failed, abort these steps.
+              <li>If the previous step failed, abort these steps.
               </li>
-              <li>
-                Set |rotatedAccessToken| to |accessTokenResponse|.
+              <li>Set |rotatedAccessToken| to |accessTokenResponse|.
               </li>
             </ol>
           </li>
-          <li>Return |rotatedAccessToken|.</li>
+          <li>Return |rotatedAccessToken|.
+          </li>
         </ol>
       </div>
       <aside class="note">
         <p>
-          The response contains an <code>access_token</code> object with both {{AccessToken/value}} and {{AccessToken/manage}} properties,
-          allowing the browser to use the new token value and its management URL for future operations.
+          The response contains an <code>access_token</code> object with both
+          {{AccessToken/value}} and {{AccessToken/manage}} properties, allowing
+          the browser to use the new token value and its management URL for
+          future operations.
         </p>
         <p>
-          When a token rotation succeeds, the browser should update the {{Storage/grant}}'s {{Grant/access_token}} in persistent storage
-          (including both the token value and management URL) and retry the operation that originally failed
-          with the {{OutgoingPaymentResult/"token-invalid"}} result.
+          When a token rotation succeeds, the browser should update the
+          {{Storage/grant}}'s {{Grant/access_token}} in persistent storage
+          (including both the token value and management URL) and retry the
+          operation that originally failed with the
+          {{OutgoingPaymentResult/"token-invalid"}} result.
         </p>
         <p>
-          If token rotation fails, the browser should clear the stored credentials and terminate all active monetization sessions,
-          as the grant is no longer valid.
+          If token rotation fails, the browser should clear the stored
+          credentials and terminate all active monetization sessions, as the
+          grant is no longer valid.
         </p>
       </aside>
     </section>
   </section>
-
   <section>
-    <h3>Resource server operations (RS)</h3>
+    <h3>
+      Resource server operations (RS)
+    </h3>
     <section>
-      <h4>Create incoming payment</h4>
-      <p>The create incoming payment request refers
-        to the <a data-cite="oprs/operations/create-incoming-payment#">Open Payments create incoming payment</a>.</p>
+      <h4>
+        Create incoming payment
+      </h4>
+      <p>
+        The create incoming payment request refers to the <a data-cite=
+        "oprs/operations/create-incoming-payment#">Open Payments create
+        incoming payment</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send a create incoming payment request</dfn>,
-        given |websiteWalletAddressDetails:WalletAddressDetails|,
+        When asked to <dfn>send a create incoming payment request</dfn>, given
+        |websiteWalletAddressDetails:WalletAddressDetails|,
         |incomingPaymentGrant:Grant|, perform the following steps.
         <ol>
-          <li>
-            Let |resourceServer:URL| be the result of running [=URL parser=] with
-            |websiteWalletAddressDetails|'s {{WalletAddressDetails/resourceServer}} property.
+          <li>Let |resourceServer:URL| be the result of running [=URL parser=]
+          with |websiteWalletAddressDetails|'s
+          {{WalletAddressDetails/resourceServer}} property.
           </li>
-          <li>
-            Let |incomingPaymentsUrl:URL| be the result of running [=URL parser=] with the string formed by
-            concatenating |resourceServer| and "/incoming-payments".
+          <li>Let |incomingPaymentsUrl:URL| be the result of running [=URL
+          parser=] with the string formed by concatenating |resourceServer| and
+          "/incoming-payments".
           </li>
-          <li>
-            Let |expiresAt:DOMString| be the current date-time plus 10 minutes, formatted as an ISO 8601 string.
-            <p class="note">The `expiresAt` field is set to the current date plus 10 minutes.
-              We assume users typically spend about 5 minutes on a website, making it unnecessary to keep the session active longer.
-              Ideally, the browser should terminate the session when the user navigates away from the site.
-              However, if that doesn’t happen for any reason, the expiration date will ensure the session is ended.
-              If the session expires before the user leaves the website, the browser should reinitialize the session.
+          <li>Let |expiresAt:DOMString| be the current date-time plus 10
+          minutes, formatted as an ISO 8601 string.
+            <p class="note">
+              The `expiresAt` field is set to the current date plus 10 minutes.
+              We assume users typically spend about 5 minutes on a website,
+              making it unnecessary to keep the session active longer. Ideally,
+              the browser should terminate the session when the user navigates
+              away from the site. However, if that doesn’t happen for any
+              reason, the expiration date will ensure the session is ended. If
+              the session expires before the user leaves the website, the
+              browser should reinitialize the session.
             </p>
           </li>
           <li>
-            <p>Let |body| be a new JavaScript object constructed as follows:</p>
+            <p>
+              Let |body| be a new JavaScript object constructed as follows:
+            </p>
             <ul>
-              <li>Set |body|.walletAddress to |websiteWalletAddressDetails|'s {{WalletAddressDetails/id}}.</li>
-              <li>Set |body|.expiresAt to |expiresAt|.</li>
+              <li>Set |body|.walletAddress to |websiteWalletAddressDetails|'s
+              {{WalletAddressDetails/id}}.
+              </li>
+              <li>Set |body|.expiresAt to |expiresAt|.
+              </li>
             </ul>
-            <p class="note">`incomingAmount` is not set, as the amount is not fixed
-              and the same incoming payment is reused for the session duration.</p>
+            <p class="note">
+              `incomingAmount` is not set, as the amount is not fixed and the
+              same incoming payment is reused for the session duration.
+            </p>
           </li>
           <li>
-            <p>Let |request| be a new [=request=] as follows:</p>
+            <p>
+              Let |request| be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd>|incomingPaymentsUrl|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"POST"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>the result of running [=serialize a JavaScript value to a JSON string=] on |body|</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to <code>Content-Type</code> and value set to <code>application/json</code>.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                |incomingPaymentsUrl|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "POST"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                the result of running [=serialize a JavaScript value to a JSON
+                string=] on |body|
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to
+                <code>Content-Type</code> and value set to
+                <code>application/json</code>.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request| with |incomingPaymentGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request| with
+          |incomingPaymentGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
           </li>
-          <li>
-            Let |incomingPaymentId:DOMString?| be null.
+          <li>Let |incomingPaymentId:DOMString?| be null.
           </li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to the following steps,
-            given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| and |response|'s [=response/body=]
+          |responseBody|:
             <ol>
-              <li>
-                Let |json| be the result of [=extract the JSON fetch response=] from |response| and |responseBody|.
+              <li>Let |json| be the result of [=extract the JSON fetch
+              response=] from |response| and |responseBody|.
               </li>
-              <li>
-                If |json| does not have an <code>id</code> property whose value is a string, return.
+              <li>If |json| does not have an <code>id</code> property whose
+              value is a string, return.
               </li>
-              <li>
-                Set |incomingPaymentId| to |json|.id.
+              <li>Set |incomingPaymentId| to |json|.id.
               </li>
             </ol>
           </li>
-          <li>
-            Return |incomingPaymentId|.
+          <li>Return |incomingPaymentId|.
           </li>
         </ol>
       </div>
-
       <aside class="example" title="Create incoming payment JSON payload">
-        <p>This payload is sent to the resource server.</p>
+        <p>
+          This payload is sent to the resource server.
+        </p>
         <pre class="json">
         {
           "walletAddress": "https://wallet.example/website",
@@ -785,90 +1187,147 @@
         </pre>
       </aside>
     </section>
-
     <section>
-      <h4>Create outgoing payment</h4>
-      <p>The create outgoing payment request refers to the <a data-cite="oprs/operations/create-outgoing-payment#">Open Payments create outgoing payment</a>.</p>
+      <h4>
+        Create outgoing payment
+      </h4>
+      <p>
+        The create outgoing payment request refers to the <a data-cite=
+        "oprs/operations/create-outgoing-payment#">Open Payments create
+        outgoing payment</a>.
+      </p>
       <div class="algorithm">
-        When asked to <dfn>send a create outgoing payment request</dfn>,
-        given |userWalletAddressDetails:WalletAddressDetails|,
-        |incomingPaymentId:DOMString|,
-        |debitAmountValue:DOMString|,
-        and |outgoingPaymentGrant:Grant|, perform the following steps.
+        When asked to <dfn>send a create outgoing payment request</dfn>, given
+        |userWalletAddressDetails:WalletAddressDetails|,
+        |incomingPaymentId:DOMString|, |debitAmountValue:DOMString|, and
+        |outgoingPaymentGrant:Grant|, perform the following steps.
         <ol>
-          <li>
-            Let |resourceServer:URL| be the result of running [=URL parser=] with
-            |userWalletAddressDetails|'s {{WalletAddressDetails/resourceServer}} property.
+          <li>Let |resourceServer:URL| be the result of running [=URL parser=]
+          with |userWalletAddressDetails|'s
+          {{WalletAddressDetails/resourceServer}} property.
+          </li>
+          <li>Let |outgoingPaymentsUrl:URL| be the result of running [=URL
+          parser=] with the string formed by concatenating |resourceServer| and
+          "/outgoing-payments".
           </li>
           <li>
-            Let |outgoingPaymentsUrl:URL| be the result of running [=URL parser=] with the string formed by
-            concatenating |resourceServer| and "/outgoing-payments".
-          </li>
-          <li>
-            <p>Let |body| be a new JavaScript object constructed as follows:</p>
+            <p>
+              Let |body| be a new JavaScript object constructed as follows:
+            </p>
             <ul>
-              <li>Set |body|.walletAddress to |userWalletAddressDetails|'s {{WalletAddressDetails/id}}.</li>
-              <li>Set |body|.incomingPayment to |incomingPaymentId|.</li>
-              <li>
-                Set |body|.debitAmount to a new object with:
+              <li>Set |body|.walletAddress to |userWalletAddressDetails|'s
+              {{WalletAddressDetails/id}}.
+              </li>
+              <li>Set |body|.incomingPayment to |incomingPaymentId|.
+              </li>
+              <li>Set |body|.debitAmount to a new object with:
                 <ul>
-                  <li>{{Amount/value}} set to |debitAmountValue|</li>
-                  <li>{{Amount/assetCode}} set to |userWalletAddressDetails|'s {{WalletAddressDetails/assetCode}}</li>
-                  <li>{{Amount/assetScale}} set to |userWalletAddressDetails|'s {{WalletAddressDetails/assetScale}}</li>
+                  <li>{{Amount/value}} set to |debitAmountValue|
+                  </li>
+                  <li>{{Amount/assetCode}} set to |userWalletAddressDetails|'s
+                  {{WalletAddressDetails/assetCode}}
+                  </li>
+                  <li>{{Amount/assetScale}} set to |userWalletAddressDetails|'s
+                  {{WalletAddressDetails/assetScale}}
+                  </li>
                 </ul>
               </li>
             </ul>
           </li>
           <li>
-            <p>Let |request| be a new [=request=] as follows:</p>
+            <p>
+              Let |request| be a new [=request=] as follows:
+            </p>
             <dl>
-              <dt>[=request/URL=]</dt>
-              <dd>|outgoingPaymentsUrl|</dd>
-              <dt>[=request/method=]</dt>
-              <dd>"POST"</dd>
-              <dt>[=request/body=]</dt>
-              <dd>the result of running [=serialize a JavaScript value to a JSON string=] on |body|</dd>
-              <dt>[=request/redirect mode=]</dt>
-              <dd>"follow"</dd>
-              <dt>[=request/client=]</dt>
-              <dd>null</dd>
-              <dt>{{RequestInit/window}}</dt>
-              <dd>null</dd>
-              <dt>[=request/service-workers mode=]</dt>
-              <dd>"none"</dd>
-              <dt>[=request/destination=]</dt>
-              <dd>"monetization"</dd>
-              <dt>[=request/header list=]</dt>
-              <dd>a list containing a single header with name set to <code>Content-Type</code> and value set to <code>application/json</code>.</dd>
-              <dt>[=request/mode=]</dt>
-              <dd>"cors"</dd>
+              <dt>
+                [=request/URL=]
+              </dt>
+              <dd>
+                |outgoingPaymentsUrl|
+              </dd>
+              <dt>
+                [=request/method=]
+              </dt>
+              <dd>
+                "POST"
+              </dd>
+              <dt>
+                [=request/body=]
+              </dt>
+              <dd>
+                the result of running [=serialize a JavaScript value to a JSON
+                string=] on |body|
+              </dd>
+              <dt>
+                [=request/redirect mode=]
+              </dt>
+              <dd>
+                "follow"
+              </dd>
+              <dt>
+                [=request/client=]
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                {{RequestInit/window}}
+              </dt>
+              <dd>
+                null
+              </dd>
+              <dt>
+                [=request/service-workers mode=]
+              </dt>
+              <dd>
+                "none"
+              </dd>
+              <dt>
+                [=request/destination=]
+              </dt>
+              <dd>
+                "monetization"
+              </dd>
+              <dt>
+                [=request/header list=]
+              </dt>
+              <dd>
+                a list containing a single header with name set to
+                <code>Content-Type</code> and value set to
+                <code>application/json</code>.
+              </dd>
+              <dt>
+                [=request/mode=]
+              </dt>
+              <dd>
+                "cors"
+              </dd>
             </dl>
           </li>
-          <li>
-            Run the [=generate an HTTP message signature=] algorithm on |request|
-            with |outgoingPaymentGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
+          <li>Run the [=generate an HTTP message signature=] algorithm on
+          |request| with
+          |outgoingPaymentGrant|.{{Grant/access_token}}.{{AccessToken/value}}.
           </li>
-          <li>
-            Let |result:OutgoingPaymentResult| be {{OutgoingPaymentResult/"error"}}.
+          <li>Let |result:OutgoingPaymentResult| be
+          {{OutgoingPaymentResult/"error"}}.
           </li>
-          <li>
-            Perform a [=fetch request=] with |request| and with |processResponseConsumeBody| set to the following steps,
-            given a [=response=] |response| and |response|'s [=response/body=] |responseBody|:
+          <li>Perform a [=fetch request=] with |request| and with
+          |processResponseConsumeBody| set to the following steps, given a
+          [=response=] |response| and |response|'s [=response/body=]
+          |responseBody|:
             <ol>
-              <li>
-                If |response|'s [=status=] is `201`, then set |result| to {{OutgoingPaymentResult/"success"}}.
+              <li>If |response|'s [=status=] is `201`, then set |result| to
+              {{OutgoingPaymentResult/"success"}}.
               </li>
-              <li>
-                If |response|'s [=status=] is `403`, then set |result| to {{OutgoingPaymentResult/"token-invalid"}}.
+              <li>If |response|'s [=status=] is `403`, then set |result| to
+              {{OutgoingPaymentResult/"token-invalid"}}.
               </li>
             </ol>
           </li>
-          <li>
-            Return |result|.
+          <li>Return |result|.
           </li>
         </ol>
       </div>
-
       <aside class="example" title="Create outgoing payment JSON payload">
         <pre class="json">
         {
@@ -884,72 +1343,77 @@
       </aside>
     </section>
   </section>
-
   <section>
-    <h3>Helper algorithms</h3>
+    <h3>
+      Helper algorithms
+    </h3>
     <section>
-      <h4>Fetch request</h4>
+      <h4>
+        Fetch request
+      </h4>
       <div class="algorithm">
         To perform a <dfn>fetch request</dfn> given a [=request=] |request| and
         an algorithm |processResponseConsumeBody|, perform the following steps:
         <ol>
-          <li>
-            Let |done:boolean| be false.
+          <li>Let |done:boolean| be false.
           </li>
-          <li>
-            [=Queue a global task=] on the [=networking task source=] to [=fetch=] |request|
-            with [=fetch/processResponseConsumeBody=] set to the following steps, given a [=response=] |response|
-            and null, failure, or a [=byte sequence=] |responseBody|:
+          <li>[=Queue a global task=] on the [=networking task source=] to
+          [=fetch=] |request| with [=fetch/processResponseConsumeBody=] set to
+          the following steps, given a [=response=] |response| and null,
+          failure, or a [=byte sequence=] |responseBody|:
             <ol>
-              <li>
-                Run |processResponseConsumeBody| given |response| and |responseBody|.
+              <li>Run |processResponseConsumeBody| given |response| and
+              |responseBody|.
               </li>
-              <li>
-                Set |done| to true.
+              <li>Set |done| to true.
               </li>
             </ol>
           </li>
-          <li>
-            Wait until |done| is true.
+          <li>Wait until |done| is true.
           </li>
         </ol>
         <p class="note">
-          Because this algorithm waits for the response to be processed, the calling algorithm can read any value
-          set by |processResponseConsumeBody| after this algorithm returns. Callers run [=in parallel=], so waiting
-          does not block the user interface. Returning from |processResponseConsumeBody| only ends those steps,
+          Because this algorithm waits for the response to be processed, the
+          calling algorithm can read any value set by
+          |processResponseConsumeBody| after this algorithm returns. Callers
+          run [=in parallel=], so waiting does not block the user interface.
+          Returning from |processResponseConsumeBody| only ends those steps,
           not the calling algorithm.
         </p>
       </div>
     </section>
-
     <section>
-      <h4>Extract JSON from fetch response</h4>
+      <h4>
+        Extract JSON from fetch response
+      </h4>
       <div class="algorithm">
-        <p>To <dfn>extract the JSON fetch response</dfn> given a [=response=] |response| and
-          null, failure, or a [=byte sequence=] |responseBody|, perform the following steps:
+        <p>
+          To <dfn>extract the JSON fetch response</dfn> given a [=response=]
+          |response| and null, failure, or a [=byte sequence=] |responseBody|,
+          perform the following steps:
+        </p>
         <ol>
-          <li>
-            If |response| is a [=network error=] or its [=status=] is not an [=ok status=], throw a new {{"NetworkError"}}.
+          <li>If |response| is a [=network error=] or its [=status=] is not an
+          [=ok status=], throw a new {{"NetworkError"}}.
           </li>
-          <li>If |responseBody| is null or failure, throw a new {{"NetworkError"}}.</li>
-          <li>
-            Let |mimeType| be the result of [=header list/extract a MIME type=] from |response|'s [=header list=].
+          <li>If |responseBody| is null or failure, throw a new
+          {{"NetworkError"}}.
           </li>
-          <li>
-            If |mimeType| is failure or is not a [=JSON MIME type=], throw a new {{"NetworkError"}}.
+          <li>Let |mimeType| be the result of [=header list/extract a MIME
+          type=] from |response|'s [=header list=].
           </li>
-          <li>
-            Let |json| be the result of [=parse JSON bytes to an infra value=] passing |responseBody|.
+          <li>If |mimeType| is failure or is not a [=JSON MIME type=], throw a
+          new {{"NetworkError"}}.
           </li>
-          <li>
-            If |json| is a parsing exception, throw a new {{"NetworkError"}}.
+          <li>Let |json| be the result of [=parse JSON bytes to an infra
+          value=] passing |responseBody|.
           </li>
-          <li>
-            Return |json|.
+          <li>If |json| is a parsing exception, throw a new {{"NetworkError"}}.
+          </li>
+          <li>Return |json|.
           </li>
         </ol>
       </div>
     </section>
   </section>
-
 </section>
